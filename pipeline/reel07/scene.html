@@ -1,0 +1,45 @@
+<meta charset="utf-8"><style>
+@font-face{font-family:H;src:url(Hind-Bold.ttf)}*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;background:#FFF3DC;color:#1E1B2E;font-family:H;font-weight:700;overflow:hidden;position:relative}
+div,svg{position:absolute}.c{left:60px;width:960px;text-align:center;line-height:1.25}
+.pill{top:190px;left:360px;width:360px;text-align:center;font-size:40px;background:#1E1B2E;color:#FFF3DC;border-radius:60px;padding:8px}
+.card{left:90px;width:900px;height:190px;background:#fff;border:5px solid #1E1B2E;border-radius:34px;box-shadow:12px 12px 0 #6D4AFF;padding:26px 36px 0 180px;font-size:60px;line-height:1.2}
+.card i{position:absolute;left:36px;top:40px;width:100px;height:100px;border-radius:50%;background:#FF6B35;color:#fff;font-style:normal;text-align:center;line-height:108px}
+.card small{display:block;font-size:36px;color:#6D4AFF}
+.o{color:#E8510F}.v{color:#6D4AFF}
+#cap{top:1340px;left:60px;width:960px;text-align:center;font-size:68px;line-height:1.4}
+#cap span{display:inline-block;margin:0 9px;padding:0 14px;border-radius:18px}#cap .on{background:#1E1B2E;color:#FFD166}
+</style><body>
+<div id="glow" style="left:-200px;top:200px;width:900px;height:900px;background:radial-gradient(#ffd16688,#ffd16600 65%)"></div>
+<div class="pill">@codingplaza1</div>
+<div id="h1" class="c" style="top:340px;font-size:230px;color:#E8510F">रुको!</div>
+<div id="h2" class="c" style="top:640px;font-size:120px">सीधे <span class="v">AWS</span><br>मत सीखो ✋</div>
+<div id="h3" class="c" style="top:340px;font-size:100px">पहले ये<br><span class="o" style="font-size:170px">3 चीज़ें</span></div>
+<div id="k1" class="card" style="top:330px"><i>1</i>Linux<small>basic commands</small></div>
+<div id="k2" class="card" style="top:560px"><i>2</i>Networking<small>IP · Port · DNS</small></div>
+<div id="k3" class="card" style="top:790px"><i>3</i>Git + Docker<small>code और containers</small></div>
+<div id="p1" class="c" style="top:380px;font-size:100px">अब <span class="v">AWS</span> पर<br>app deploy करो 🚀</div>
+<div id="p2" class="c" style="top:720px;font-size:90px;color:#E8510F">फिर CI/CD ⚙️</div>
+<div id="s" class="c" style="top:400px;font-size:130px">📌 Save करो<br><span class="v" style="font-size:90px">+ Follow @codingplaza1</span></div>
+<svg id="av" style="left:370px;top:990px" width="340" height="340" viewBox="0 0 340 340">
+<path d="M45 340Q55 245 170 245T295 340Z" fill="#6D4AFF"/><circle cx="170" cy="145" r="115" fill="#F2B98A" stroke="#1E1B2E" stroke-width="7"/>
+<path d="M57 130Q55 25 170 28Q290 25 283 135Q250 75 200 80Q120 100 57 130Z" fill="#1E1B2E"/>
+<g id="eyes" fill="#1E1B2E"><ellipse cx="128" cy="140" rx="12" ry="16"/><ellipse cx="212" cy="140" rx="12" ry="16"/></g>
+<g fill="none" stroke="#1E1B2E" stroke-width="6"><circle cx="128" cy="140" r="34"/><circle cx="212" cy="140" r="34"/><path d="M162 138h16"/></g>
+<ellipse id="mouth" cx="170" cy="207" rx="30" ry="5" fill="#7A1F2B" stroke="#1E1B2E" stroke-width="5"/></svg>
+<div id="cap"></div>
+<script src="timing.js"></script>
+<script>
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),back=x=>1+2.7*(x-1)**3+1.7*(x-1)**2;
+function pop(i,t,a,b=99){const p=cl((t-a)/.3),e=$(i);e.style.opacity=t>=a&&t<b?cl(p*2):0;e.style.transform=`translateY(${(1-p)*60}px) scale(${.6+.4*back(p)})`}
+window.render=t=>{const K=CUE;
+pop('h1',t,0,K.three);pop('h2',t,.55,K.three);pop('h3',t,K.three,K.one);
+pop('k1',t,K.one,K.aws);pop('k2',t,K.two,K.aws);pop('k3',t,K.tri,K.aws);
+pop('p1',t,K.aws,K.save);pop('p2',t,K.cicd,K.save);pop('s',t,K.save);
+const a=ENV[Math.floor(t*30)]||0;$('mouth').setAttribute('ry',4+a*30);
+$('eyes').style.transform=(t%2.8<.12)?'translateY(126px) scaleY(.1)':'';
+$('av').style.transform=`translateY(${Math.sin(t*3)*7-a*10}px) rotate(${Math.sin(t*1.7)*3}deg)`;
+$('glow').style.transform=`translate(${Math.sin(t*.6)*250+250}px,${Math.cos(t*.5)*200}px)`;
+const g=GROUPS.find(g=>t>=g[0].s&&t<g[g.length-1].e+.25);
+$('cap').innerHTML=g?g.map(w=>`<span class="${t>=w.s?(t<w.e+.08?'on':''):''}">${w.w}</span>`).join(''):''};
+</script>
