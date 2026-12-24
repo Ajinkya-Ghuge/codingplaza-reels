@@ -1,0 +1,62 @@
+<meta charset="utf-8"><style>
+@font-face{font-family:A;src:url(anton.ttf)}@font-face{font-family:P;src:url(pop.ttf)}@font-face{font-family:I;src:url(play.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:P;color:#14121a;background:#F1ECE2 radial-gradient(#c9c2b4 2.5px,transparent 3px) 0 0/46px 46px}
+div,img{position:absolute}.sc{left:0;top:0;width:1080px;height:1920px;display:none;transform-origin:540px 800px}
+.h{left:40px;width:1000px;text-align:center;font-family:A;line-height:1.12;white-space:nowrap}.r{color:#E1261C}
+.box{background:#fff;border:6px solid #14121a;border-radius:30px;box-shadow:14px 14px 0 #E1261C}
+.tag{background:#E1261C;color:#fff;border:5px solid #14121a;border-radius:60px;padding:8px 34px;font-size:40px;box-shadow:6px 6px 0 #14121a;white-space:nowrap;text-align:center}
+.mono{font-family:monospace;font-weight:700}
+#cap{top:240px;left:50px;width:980px;text-align:center;font-size:62px;line-height:1.3}#cap span{display:inline-block;margin:0 10px}#cap .k{font-family:I;font-weight:700;color:#E1261C;font-size:72px}
+#top{left:50px;top:165px;width:980px;font:700 32px monospace;display:flex;justify-content:space-between}
+#bar{left:0;top:0;height:14px;background:#E1261C}#av{width:775px;left:330px;top:1385px}
+.w{top:0;height:1920px;width:560px;background:#E1261C;border:0 solid #14121a}.dot{width:14px;height:14px;border-radius:50%;background:#E1261C}
+</style><body>
+<div id="stage" style="left:0;top:0"></div><div id="dots"></div><div id="cap"></div>
+<div id="top"><span id="sec"></span><span>@codingplaza1</span></div><div id="bar"></div>
+<img id="av"><div class="w" id="wl" style="border-right-width:10px"></div><div class="w" id="wr" style="border-left-width:10px"></div>
+<script src="data.js"></script><script>
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),back=x=>1+2.7*(x-1)**3+1.7*(x-1)**2;
+const B=[0,3.36,5.08,9.38,13.08,17.86,21.95,25.66,27.64,32];const NAME=['hook','roadmap','linux','network','git+docker','aws','ci/cd','warning','save'];
+let H=[];const el=(k,at,css,html,cls='',fx='pop')=>{const id='e'+H.length;H.push([k,id,at,fx]);$('s'+k).insertAdjacentHTML('beforeend',`<div id="${id}" class="${cls}" style="${css}">${html}</div>`)};
+for(let k=0;k<9;k++)$('stage').insertAdjacentHTML('beforeend',`<div class="sc" id="s${k}"></div>`);
+el(0,-1,'top:450px;font-size:150px','AWS SE SHURU','h');el(0,.12,'top:630px;font-size:250px','KIYA?','h r');
+['✖ Permission denied','✖ Connection timed out','✖ Unexpected bill: $$$'].forEach((t,i)=>el(0,.55+i*.45,`left:${110+i*50}px;top:${1060+i*112}px;width:760px;padding:18px 34px;font-size:46px`,t,'box mono','slam'));
+el(0,2.24,'left:250px;top:700px;width:580px;font:190px A;text-align:center;background:#E1261C;color:#fff;border:10px solid #14121a;rotate:-9deg','GALTI!','','slam');
+el(1,3.36,'top:480px;font-size:110px','PEHLE YE','h');el(1,3.9,'top:620px;font-size:210px','3 CHEEZEIN','h r','slam');
+['LINUX','NETWORK','GIT + DOCKER'].forEach((t,i)=>el(1,4.05+i*.18,`left:${80+i*320}px;top:930px;width:280px;height:380px;text-align:center;background:#E1261C;color:#fff`,`<b style="font:200px A">${i+1}</b><br><span style="font-size:34px">${t}</span>`,'box','up'));
+const step=(k,n)=>el(k,B[k],'left:240px;top:470px;width:600px;display:flex;justify-content:space-between',[1,2,3].map(i=>`<b class="tag" style="width:100px;padding:8px 0;background:${i<=n?'#E1261C':'#fff'};color:${i<=n?'#fff':'#14121a'}">${i}</b>`).join(''));
+const title=(k,t,s=150)=>el(k,B[k]+.1,`top:575px;font-size:${s}px`,t,'h','slam');
+const term=(k,rows)=>{el(k,B[k]+.25,'left:80px;top:790px;width:920px;height:490px;background:#16141f;border-radius:30px;border:6px solid #14121a;box-shadow:14px 14px 0 #E1261C','<div style="left:30px;top:14px;color:#E1261C;font-size:44px">● ● ●</div>','','up');rows.forEach(([t,x],i)=>el(k,t,`left:130px;top:${890+i*100}px;color:#7CF29A;font-size:46px;white-space:nowrap`,x,'mono','type'))};
+step(2,1);title(2,'LINUX');term(2,[[5.8,'$ whoami'],[6.52,'$ ls -l'],[7.2,'$ chmod +x deploy.sh'],[8.36,'$ ssh user@server']]);
+step(3,2);title(3,'NETWORKING');
+[['Browser','codingplaza.in',10.0],['IP','93.184.216.34',10.92],['Port','443 (HTTPS)',11.56],['DNS','naam → IP',12.24]].forEach(([a,b,t],i)=>el(3,t,`left:120px;top:${800+i*140}px;width:840px;height:112px;padding:14px 34px;font-size:46px;display:flex;justify-content:space-between`,`<span class="r">${a}</span><span class="mono">${b}</span>`,'box','side'));
+step(4,3);title(4,'GIT + DOCKER');term(4,[[13.84,'$ git add .'],[14.4,'$ git commit -m "v1"'],[15.36,'$ git push']]);
+[0,1,2].forEach(i=>el(4,16.56+i*.2,`left:${130+i*285}px;top:1305px;width:250px;height:100px;font-size:36px;line-height:88px;text-align:center;background:#1d9bf0;color:#fff`,'📦 app '+(i+1),'box','drop'));
+title(5,'AB AWS 🚀',170);[['EC2','server',19.68,'🖥️'],['S3','file storage',20.16,'🗂️'],['IAM','access control',21.12,'🔐']].forEach(([a,b,t,i],n)=>el(5,t,`left:110px;top:${800+n*180}px;width:860px;height:148px;padding:6px 36px;font-size:44px;display:flex;align-items:center;gap:36px`,`<span style="font-size:70px">${i}</span><span class="r" style="font:90px A">${a}</span><span>${b}</span>`,'box','side'));
+title(6,'CI / CD ⚙️',170);['Code push','Build','Test','Deploy'].forEach((t,i)=>{const at=[23.32,23.9,24.4,24.96][i];el(6,22.1+i*.12,`left:200px;top:${790+i*128}px;width:560px;height:100px;font-size:48px;text-align:center;line-height:88px`,t,'box','up');el(6,at,`left:800px;top:${792+i*128}px;width:96px;height:96px;font-size:58px;line-height:86px;padding:0`,'✓','tag','slam')});
+el(6,25.2,'left:360px;top:1310px;width:360px;background:#14935a','● LIVE','tag','slam');
+title(7,'<span class="r">BILLING ALERT!</span>',160);el(7,25.8,'left:390px;top:790px;width:300px;font-size:220px;text-align:center','🔔','','shake');
+el(7,26.1,'left:110px;top:1100px;width:860px;height:170px','<div style="left:40px;top:50px;width:770px;height:56px;background:#ddd;border-radius:30px"></div><div id="fill" style="left:40px;top:50px;height:56px;background:#E1261C;border-radius:30px"></div>','box','up');
+el(7,26.76,'left:300px;top:1300px;width:480px','Budget set karo','tag','slam');
+el(8,27.64,'left:-100px;top:-100px;width:1280px;height:2120px;background:#E1261C','','','none');
+el(8,27.68,'top:330px;font-size:170px;color:#fff','SAVE KARO 📌','h','slam');
+el(8,28.0,'left:140px;top:650px;width:800px;padding:26px 50px;font-size:52px;line-height:1.75',['Linux','Networking','Git + Docker','AWS','CI/CD + billing alert'].map(t=>'✅ '+t).join('<br>'),'box','up');
+el(8,28.7,'left:240px;top:1230px;width:600px;font-size:48px;background:#14121a','+ Follow @codingplaza1','tag','slam');
+for(let i=0;i<26;i++)$('dots').insertAdjacentHTML('beforeend','<div class="dot"></div>');
+window.render=t=>{let k=B.findIndex((b,i)=>t>=b&&t<B[i+1]);if(k<0)k=8;const u=t-B[k];
+for(let i=0;i<9;i++)$('s'+i).style.display=i==k?'block':'none';
+$('s'+k).style.transform=`scale(${1+.012*u+.09*(1-cl(u/.25))})`+(k==0&&t>2.24&&t<2.7?` translate(${Math.sin(t*90)*18}px,${Math.cos(t*70)*12}px)`:'');
+for(const [sk,id,a,fx] of H){if(sk!=k)continue;const e=$(id),p=cl((t-a)/.28),b=back(p);e.style.visibility=t>=a?'visible':'hidden';
+e.style.transform={pop:`scale(${.5+.5*b})`,slam:`scale(${2.2-1.2*cl(p*1.6)+.06*Math.sin(p*9)*(1-p)})`,up:`translateY(${(1-b)*350}px)`,side:`translateX(${(1-b)*(id.slice(1)%2?-900:900)}px)`,drop:`translateY(${(1-b)*-400}px)`,shake:`rotate(${Math.sin(t*38)*16}deg)`,type:'',none:''}[fx];
+if(fx=='type')e.style.clipPath=`inset(0 ${100-cl((t-a)/.45)*100}% 0 0)`}
+$('fill').style.width=(770*cl((t-26.1)/1.2))+'px';
+const c=CAPS.filter(c=>t>=c[0].s-.05).pop();$('cap').style.display=c&&k<8?'':'none';
+$('cap').innerHTML=c?c.map(w=>`<span class="${w.h?'k':''}" style="opacity:${t>=w.s?1:0};transform:translateY(${(1-cl((t-w.s)/.15))*30}px)">${w.w}</span>`).join(''):'';
+$('sec').textContent='// '+NAME[k];$('top').style.color=k==8?'#fff':'#14121a';
+$('bar').style.width=(1080*t/32)+'px';$('bar').style.background=k==8?'#fff':'#E1261C';
+[...$('dots').children].forEach((d,i)=>{d.style.left=(i*173%1080)+'px';d.style.top=((i*311+t*(40+i*6))%1920)+'px';d.style.opacity=.5;d.style.background=k==8?'#fff':'#E1261C'});
+const a=ENV[Math.floor(t*10)*3]||0,blink=t%3.1<.12;const kind=blink?'b':a<.1?'c':a<.35?'s':a<.7?'m':'w';const n={b:2,c:3,s:3,m:3,w:4}[kind];const src=kind+(k%n)+'.png';if($('av').getAttribute('src')!=src)$('av').src=src;
+$('av').style.transform=`translateY(${Math.sin(t*5)*8-a*18+(1-back(cl(u/.35)))*260}px) rotate(${Math.sin(t*2.2)*3}deg)`;
+const near=B.slice(1,9).reduce((m,b)=>Math.min(m,Math.abs(t-b)),9),q=cl(1-near/.17);$('wl').style.left=(-570+q*560)+'px';$('wr').style.left=(1090-q*560)+'px';
+return $('av').decode().catch(()=>{})};
+</script>
